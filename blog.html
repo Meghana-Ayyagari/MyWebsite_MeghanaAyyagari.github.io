@@ -8,6 +8,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Article title and button */
+  .drop-card{margin:28px 0}
+  .drop-card h3{margin:0 0 14px;color:#262d6e}
+  .read-btn{padding:10px 24px;cursor:pointer;background:transparent;color:#262d6e;
+    border:1.5px solid #262d6e;border-radius:6px;font:600 15px Nunito,sans-serif;transition:background .2s,color .2s}
+  .read-btn:hover{background:#262d6e;color:#fff}
+
+  /* Research paper view */
+  .paper{margin:auto;width:min(720px,92vw);max-height:90vh;box-sizing:border-box;padding:48px clamp(22px,6vw,64px);
+    border:0;border-radius:6px;background:#fff;color:#222;font:17px/1.7 Lora,serif;overflow:auto}
+  .paper::backdrop{background:rgba(38,45,110,.6)}
+  .paper .close{float:right;border:0;background:none;font-size:26px;cursor:pointer;color:#777}
+  .paper h2{clear:both;text-align:center;font-size:28px;line-height:1.3;margin:0 0 6px;color:#222}
+  .paper .meta{text-align:center;font-size:14px;color:#666;margin-bottom:28px}
+  .paper .abstract{border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:14px 0;font-size:15px}
+  .paper h4{margin:28px 0 8px;font-size:18px;color:#262d6e}
+  .paper p{margin:0 0 12px}
+</style>
 </head>
 <body data-page="blog">
 
@@ -74,31 +93,50 @@
     <div class="tiny">&copy; <span id="yr"></span> Meghana Ayyagari</div>
   </footer>
 </main>
+
+<!-- the article opens in here -->
+<dialog class="paper" id="paper"></dialog>
+
 <script>
-  /* ---------- BLOG POSTS: add your articles here ----------
-     Copy this template into the array, one object per article,
-     with a comma between objects:
-     {
-       title: "Why the Math Gets Easier",
-       date: "October 2026",
-       body: "Your short article text. Use <br><br> for paragraph breaks."
-     }
+  /* ---------- BLOG ARTICLES: add your articles here ----------
+     One object per article, with a comma between objects.
+     Each article can have as many sections as you like.
   */
   const posts = [
     {
       title: "Why is water so complicated?",
       date: "December 2026",
-      body: "As we dive deeper into the fundamentals of living beings, water turns out to be one of the crucial elements for everything around us to function as it does.<br><br>Though it is widely used at room temperature, the curiosity about what happens at lower temperatures remains a quest to be unlocked."
+      abstract: "As we dive deeper into the fundamentals of living beings, water turns out to be one of the crucial elements for everything around us to function as it does.",
+      keywords: "water, temperature, life",
+      sections: [
+        { heading: "Introduction", text: "Though it is widely used at room temperature, the curiosity about what happens at lower temperatures remains a quest to be unlocked." },
+        { heading: "Questions to Explore", text: "Why does ice float? And why is water densest at about 4°C, not at its freezing point?" }
+      ]
     }
   ];
 
   const postsEl = document.getElementById('posts');
+  const paper = document.getElementById('paper');
+
+  function openPaper(p) {
+    paper.innerHTML =
+      '<button class="close" aria-label="Close">&times;</button>' +
+      '<h2>' + p.title + '</h2>' +
+      '<div class="meta">Meghana Ayyagari &middot; ' + p.date + '</div>' +
+      '<div class="abstract"><b>Abstract.</b> ' + p.abstract + '<br><b>Keywords:</b> ' + p.keywords + '</div>' +
+      p.sections.map((s, n) => '<h4>' + (n + 1) + '. ' + s.heading + '</h4><p>' + s.text + '</p>').join('');
+    paper.querySelector('.close').onclick = () => paper.close();
+    paper.showModal();
+    paper.scrollTop = 0;
+  }
+
   if (posts.length === 0) {
     postsEl.innerHTML = '<div class="post empty"><div class="pen">&#9998;</div><h3>First article coming soon</h3><p style="margin:0">Pull up a chair, the ink is still drying.</p></div>';
   } else {
     postsEl.innerHTML = posts.map(p =>
-      '<article class="post"><h3>' + p.title + '</h3><div class="date">' + p.date + '</div><p style="margin:0">' + p.body + '</p></article>'
+      '<div class="drop-card"><h3>' + p.title + '</h3><button class="read-btn">Read article &rarr;</button></div>'
     ).join('');
+    postsEl.querySelectorAll('.read-btn').forEach((b, i) => b.onclick = () => openPaper(posts[i]));
   }
 
   document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('sidebar').classList.toggle('open'); });
