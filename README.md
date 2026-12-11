@@ -34,6 +34,7 @@ Here you'll find:
 ## 📬 Let's Connect
 - 📧 Email: asrimeghana012@gmail.com
 
+Disclaimer: The content of the website is developed by the author. The aesthetics and visual display were developed using claude AI. 
 ---
 
 © Meghana Ayyagari. All rights reserved.
