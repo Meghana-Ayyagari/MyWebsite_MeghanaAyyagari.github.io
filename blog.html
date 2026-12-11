@@ -74,22 +74,23 @@
     <div class="tiny">&copy; <span id="yr"></span> Meghana Ayyagari</div>
   </footer>
 </main>
-
 <script>
-   {
-       title: "Why water is complicated?",
-       date: "December 2026",
-       body: "As we dive deeper into fundamental of living beings, water turns out to be one of the cruical elements for everything around us to function as it is.<br>Though it is used widely as room temperature, the curiousity of what happens at loweer temperature, remains a quest to be unlocked"
-     }
   /* ---------- BLOG POSTS: add your articles here ----------
-     Copy this template into the array, one object per article:
+     Copy this template into the array, one object per article,
+     with a comma between objects:
      {
        title: "Why the Math Gets Easier",
        date: "October 2026",
        body: "Your short article text. Use <br><br> for paragraph breaks."
      }
   */
-  const posts = [];
+  const posts = [
+    {
+      title: "Why is water so complicated?",
+      date: "December 2026",
+      body: "As we dive deeper into the fundamentals of living beings, water turns out to be one of the crucial elements for everything around us to function as it does.<br><br>Though it is widely used at room temperature, the curiosity about what happens at lower temperatures remains a quest to be unlocked."
+    }
+  ];
 
   const postsEl = document.getElementById('posts');
   if (posts.length === 0) {
@@ -99,7 +100,6 @@
       '<article class="post"><h3>' + p.title + '</h3><div class="date">' + p.date + '</div><p style="margin:0">' + p.body + '</p></article>'
     ).join('');
   }
-
 
   document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('sidebar').classList.toggle('open'); });
   document.getElementById('yr').textContent = new Date().getFullYear();
